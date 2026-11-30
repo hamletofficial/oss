@@ -30,116 +30,7 @@
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
-  <script defer src="/firebase-config.js"></script>
-  
-
-  <style id="hamlet-cyber-monday-campaign-styles">
-    .cyber-monday-campaign {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: clamp(22px, 3.5vw, 38px) 20px;
-      color: #fff;
-      background:
-        radial-gradient(circle at 82% 15%, rgba(114, 174, 255, .24), transparent 34%),
-        linear-gradient(115deg, #050b19 0%, #071d4a 58%, #102e62 100%);
-      border-bottom: 1px solid rgba(160, 196, 255, .24);
-    }
-    .cyber-monday-campaign::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: .18;
-      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
-    }
-    .cyber-monday-campaign-inner {
-      width: min(1180px, 100%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(220px, .8fr);
-      align-items: center;
-      gap: clamp(22px, 5vw, 64px);
-    }
-    .cyber-monday-kicker, .cyber-monday-season {
-      display: inline-block;
-      color: #b9d7ff;
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    .cyber-monday-copy h2 {
-      margin: 8px 0 9px;
-      color: #fff;
-      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
-      line-height: 1.05;
-      letter-spacing: -.035em;
-    }
-    .cyber-monday-copy h2 span { color: #a9d2ff; }
-    .cyber-monday-copy p {
-      max-width: 690px;
-      margin: 0;
-      color: #e0e9f8;
-      font-size: .98rem;
-      line-height: 1.65;
-    }
-    .cyber-monday-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 19px;
-      padding: 11px 17px;
-      border: 1px solid rgba(255,255,255,.7);
-      border-radius: 7px;
-      color: #071d4a;
-      background: #d9ecff;
-      font-size: .9rem;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform .18s ease, background .18s ease;
-    }
-    .cyber-monday-cta:hover { transform: translateY(-2px); background: #fff; }
-    .cyber-monday-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .cyber-monday-side {
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px 24px;
-      border: 1px solid rgba(189, 216, 255, .32);
-      border-radius: 12px;
-      background: rgba(4, 13, 32, .42);
-      box-shadow: 0 16px 40px rgba(0,0,0,.18);
-    }
-    .cyber-monday-offer-label {
-      color: #b9d7ff;
-      font-size: .74rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .cyber-monday-side strong {
-      color: #fff;
-      font-size: clamp(1.2rem, 2vw, 1.65rem);
-      line-height: 1.2;
-    }
-    @media (max-width: 700px) {
-      .cyber-monday-campaign { padding: 24px 17px; }
-      .cyber-monday-campaign-inner { grid-template-columns: 1fr; gap: 18px; }
-      .cyber-monday-side { min-height: 0; padding: 16px 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cyber-monday-cta { transition: none; }
-      .cyber-monday-cta:hover { transform: none; }
-    }
-  </style>
-
-  
-<style id="homepage-mobile-hamburger">
+  <script defer src="/firebase-config.js"></script><style id="homepage-mobile-hamburger">
 .hamlet-404-header{position:relative!important;z-index:10020!important}
 @media(max-width:700px){.hamlet-404-header .top-links{z-index:10030!important}}
 @media(max-width:700px){.hamlet-404-header .topbar-inner{display:flex!important;position:relative!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:64px!important;padding:10px 14px!important}.hamlet-404-header .brand{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;align-items:center!important;white-space:nowrap!important}.hamlet-404-header .brand img{display:block!important;width:32px!important;height:32px!important;flex:0 0 auto!important}.hamlet-mobile-menu-toggle{display:flex!important;position:relative!important;inset:auto!important;flex:0 0 44px!important;width:44px!important;height:44px!important;align-items:center!important;justify-content:center!important;padding:0!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:9px!important;background:#071d4a!important;color:#fff!important;font-size:25px!important;line-height:1!important;cursor:pointer!important;z-index:1002!important}.hamlet-404-header .top-links{display:none!important;position:fixed!important;top:calc(64px + env(safe-area-inset-top,0px))!important;right:max(12px,env(safe-area-inset-right,0px))!important;left:auto!important;z-index:10010!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:min(300px,calc(100vw - 24px))!important;max-height:calc(100dvh - 90px)!important;overflow-y:auto!important;padding:8px!important;background:#071d4a!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:12px!important;box-shadow:0 16px 40px rgba(0,0,0,.45)!important;font-size:1rem!important}.hamlet-404-header .top-links.mobile-menu-open{display:flex!important}.hamlet-404-header .top-links a,.hamlet-404-header .top-links a:not(.signin){display:flex!important;align-items:center!important;white-space:normal!important;min-height:44px!important;padding:12px 14px!important;border-bottom:1px solid rgba(255,255,255,.14)!important;color:#fff!important}.hamlet-404-header .top-links .signin{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:44px!important;margin:6px 0 0!important;padding:12px 14px!important;border-radius:8px!important;background:#075bea!important;color:#fff!important}}
@@ -156,31 +47,13 @@
         <a class="organisations-nav-link" href="/orgs.html" aria-label="Explore Hamlet for Organisations">For Organisations</a>
         <a href="/executive-team.html">Executive Team</a>
         <a href="/docs/investor-relations/">Investor Relations</a>
-        <a href="/press/">Press Centre</a>
-        <a class="cyber-monday-nav-link" href="/cyber-monday-2026.html" aria-label="Cyber Monday 2026 offer">Cyber Monday 2026 <span aria-hidden="true">✦</span></a>
-        <a href="/download.html">Download</a>
+        <a href="/press/">Press Centre</a><a href="/download.html">Download</a>
         <a class="signin" id="homepage-auth-button" href="/login.html" aria-label="Sign in to Hamlet">Sign in</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section id="hamlet-cyber-monday-campaign" class="cyber-monday-campaign" aria-labelledby="cyber-monday-title">
-      <div class="cyber-monday-campaign-inner">
-        <div class="cyber-monday-copy">
-          <span class="cyber-monday-kicker">Limited-time seasonal campaign · 2026</span>
-          <h2 id="cyber-monday-title">Cyber Monday at <span>hamlet.</span></h2>
-          <p>Save 70% on Hamlet Organisations for 12 months with code STUNT101. The Cyber Monday offer ends Monday, 30 November 2026 at 23:59 UTC.</p>
-          <a class="cyber-monday-cta" href="/cyber-monday-2026.html">Discover the STUNT101 Cyber Monday offer <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="cyber-monday-side" aria-hidden="true">
-          <span class="cyber-monday-offer-label">A clearer way to work</span>
-          <strong>Less fragmentation.<br>More connected deals.</strong>
-          <span class="cyber-monday-season">CYBER MONDAY · 2026</span>
-        </div>
-      </div>
-    </section>
-    <section class="hero">
+  <main><section class="hero">
       <div class="container hero-grid">
         <div>
           <h1>Commercial leasing.<br><span>Built around sustainability.</span></h1>
