@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /*.html
 # Public pages are crawlable. Robots rules are not access controls.
 # Keep known authenticated, workspace, and administrative routes out of crawler discovery.
 # Tenant-host crawler rules are served separately by the Organisations Worker on each *.orgs.hamlet-ai.co.uk hostname.
