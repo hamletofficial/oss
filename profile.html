@@ -66,8 +66,107 @@ window.addEventListener('load',function(){
  const feeds=document.getElementById('profileFeeds'),postsContainer=document.getElementById('profilePostsFeed'),likesPanel=document.getElementById('privateLikesPanel'),likesContainer=document.getElementById('privateLikesFeed'),likesToggle=document.getElementById('togglePrivateLikes'),likesClose=document.getElementById('closePrivateLikes');
  const listingSummaryValue=document.getElementById('listingSummaryValue'),listingSummarySub=document.getElementById('listingSummarySub'),memberUidValue=document.getElementById('memberUidValue'),workspaceSummaryList=document.getElementById('workspaceSummaryList'),profileSummaryVisibility=document.getElementById('profileSummaryVisibility'),profileSummaryUpdated=document.getElementById('profileSummaryUpdated'),profileSummaryLink=document.getElementById('profileSummaryLink');
  let activeUser=null,activeProfileUid=null,likedIds=new Set(),postsUnsubscribe=null,privateLikesRequest=0;
- function message(title,detail,login){status.replaceChildren();const h=document.createElement('h1');h.textContent=title;const p=document.createElement('p');p.textContent=detail;status.append(h,p);if(login){const a=document.createElement('a');a.className='btn btn-primary';a.href='/login.html';a.textContent='Go to Sign In';status.append(a)}status.style.display='block';panel.style.display='none';feeds.style.display='none'}
- function feedMessage(container,text){container.replaceChildren();const el=document.createElement('div');el.className='empty-feed';el.textContent=text;container.appendChild(el)}
+ function message(title,detail,login){
+  const isProfileNotFound = title === 'Profile not found';
+  if (isProfileNotFound) {
+    status.style.display = 'none';
+    status.replaceChildren();
+    panel.style.display = 'block';
+    feeds.style.display = 'none';
+
+    const content = panel.querySelector('.content');
+    const heading = document.getElementById('name');
+    const username = document.getElementById('username');
+    const subtitle = document.getElementById('subtitle');
+    const avatar = document.getElementById('avatar');
+    const bio = document.getElementById('bio');
+    const meta = document.getElementById('profileMeta');
+    const actions = document.getElementById('actions');
+
+    avatar.src = '/assets/images/hamlet-dark.png';
+    avatar.alt = 'Hamlet placeholder profile image';
+    heading.textContent = 'Profile not found';
+    username.hidden = false;
+    username.textContent = '@username';
+    subtitle.textContent = 'Member profile preview';
+    meta.replaceChildren();
+    const tag = document.createElement('span');
+    tag.className = 'profile-tag';
+    tag.textContent = 'Profile unavailable';
+    meta.appendChild(tag);
+    bio.textContent = 'No professional biography is available yet. Add a biography to introduce yourself to the Hamlet community.';
+
+    const placeholder = function(label, value) {
+      const card = document.createElement('article');
+      card.className = 'profile-summary-card';
+      const title = document.createElement('h3');
+      title.textContent = label;
+      const text = document.createElement('p');
+      text.className = 'profile-summary-value';
+      text.textContent = value || '—';
+      card.append(title, text);
+      return card;
+    };
+    const summary = panel.querySelector('.profile-summary-grid');
+    summary.replaceChildren(
+      placeholder('Current listings', 'No listing data available'),
+      placeholder('Member UID', 'Not available'),
+      placeholder('Organisation workspaces', 'No workspace information'),
+      placeholder('Profile details', 'Add your profile details')
+    );
+    const summaryHeading = panel.querySelector('#profileSummaryHeading');
+    summaryHeading.textContent = 'Profile overview';
+    const summaryCard = panel.querySelector('.profile-summary-card:last-child');
+    const visibility = document.createElement('p');
+    visibility.className = 'profile-summary-sub';
+    visibility.textContent = 'Visibility: Not set';
+    const updated = document.createElement('p');
+    updated.className = 'profile-summary-sub';
+    updated.textContent = 'Last updated: —';
+    summaryCard.append(visibility, updated);
+
+    actions.replaceChildren();
+    const photoLink = document.createElement('a');
+    photoLink.className = 'btn btn-primary';
+    photoLink.href = '/settings.html';
+    photoLink.textContent = 'Edit Profile Photo';
+    const detailsLink = document.createElement('a');
+    detailsLink.className = 'btn btn-outline';
+    detailsLink.href = '/editprofile.html';
+    detailsLink.textContent = 'Edit Profile Details';
+    actions.append(photoLink, detailsLink);
+
+    // Re-label the feed area with a quiet, non-interactive placeholder so the
+    // page retains the same overall profile-page rhythm without loading data.
+    let feedPlaceholder = document.getElementById('profileNotFoundFeed');
+    if (!feedPlaceholder) {
+      feedPlaceholder = document.createElement('section');
+      feedPlaceholder.id = 'profileNotFoundFeed';
+      feedPlaceholder.className = 'profile-feed-panel';
+      feedPlaceholder.innerHTML = '<div class="feed-heading-row"><h2>Member activity</h2></div><div class="empty-feed">Posts and activity will appear here once your profile is available.</div>';
+      feeds.parentNode.insertBefore(feedPlaceholder, feeds.nextSibling);
+    }
+    feedPlaceholder.style.display = 'block';
+    return;
+  }
+
+  status.replaceChildren();
+  const h = document.createElement('h1');
+  h.textContent = title;
+  const p = document.createElement('p');
+  p.textContent = detail;
+  status.append(h, p);
+  if (login) {
+    const a = document.createElement('a');
+    a.className = 'btn btn-primary';
+    a.href = '/login.html';
+    a.textContent = 'Go to Sign In';
+    status.append(a);
+  }
+  status.style.display = 'block';
+  panel.style.display = 'none';
+  feeds.style.display = 'none';
+} function feedMessage(container,text){container.replaceChildren();const el=document.createElement('div');el.className='empty-feed';el.textContent=text;container.appendChild(el)}
  function asDate(value){if(!value)return null;if(typeof value.toDate==='function'){const dt=value.toDate();return isNaN(dt.getTime())?null:dt}const dt=new Date(value);return isNaN(dt.getTime())?null:dt}
  function formatDate(value){const dt=asDate(value);return dt?dt.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'Not available'}
  function setSummaryCounts(commercialCount,residentialCount){const total=commercialCount+residentialCount;listingSummaryValue.textContent=String(total)+' active listing'+(total===1?'':'s');listingSummarySub.textContent='Commercial: '+commercialCount+' · Residential: '+residentialCount}
