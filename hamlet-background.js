@@ -2,6 +2,25 @@
 (function(){
   'use strict';
   var path=(location.pathname||'/').replace(/\/$/,'')||'/';
+  // Route wordmarks independently of the animated background: the background
+  // is skipped on some page groups, but their wordmarks still use this rule.
+  function routeHamletWordmarks() {
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    const target = currentPath === '/app/public/dashboard.html'
+      ? '/index.html'
+      : '/app/public/dashboard.html';
+    document.querySelectorAll('a[class*="brand"], a[class*="wordmark"], a[class*="logo"], a.site-title, a[aria-label*="hamlet" i], header a').forEach(el => {
+      const label = (el.textContent || '').trim();
+      const classes = el.className && typeof el.className === 'string' ? el.className : '';
+      const hasHamletIdentity = /hamlet/i.test(label + ' ' + (el.getAttribute('aria-label') || ''))
+        || !!el.querySelector('img[alt*="hamlet" i]');
+      const isWordmark = (hasHamletIdentity && /brand|wordmark|logo|site-title/i.test(classes))
+        || (!!el.closest('header') && /^hamlet\b/i.test(label) && label.length < 100);
+      if (isWordmark) el.setAttribute('href', target);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', routeHamletWordmarks, { once: true });
+  else routeHamletWordmarks();
   if(path==='/app/hamlet'||path==='/app/hamlet/index.html'||path==='/members.html'||path.indexOf('/app/public/')===0)return;
   if(document.getElementById('hamlet-particles-background'))return;
   var style=document.createElement('style');
@@ -26,19 +45,4 @@
     script.onload=init;script.async=true;document.head.appendChild(script);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-  // Route every Hamlet wordmark to the public dashboard, except the dashboard's
-  // own wordmark, which returns visitors to the homepage.
-  function routeHamletWordmarks() {
-    const target = window.location.pathname.replace(/\\/+$/, '') === '/app/public/dashboard.html'
-      ? '/index.html'
-      : '/app/public/dashboard.html';
-    document.querySelectorAll('a.brand, a.sector-brand, a.search-brand, .brand-wordmark, a.legal-brand, a.pricing-brand, a.site-title').forEach(el => {
-      if (/hamlet/i.test(el.textContent || '') || el.querySelector('img[alt*="hamlet" i]')) {
-        el.setAttribute('href', target);
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', routeHamletWordmarks, { once: true });
-  else routeHamletWordmarks();
-
 })();
