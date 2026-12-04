@@ -12,3 +12,5 @@ HTML pages should load `/hamlet-background.js` to use the animated network backg
 ## Branding
 
 Do not add a separate fixed `hamlet` title or badge. Retain each page's existing title and header branding without overlays or duplicates.
+
+For every new page, set Hamlet wordmark links to `/app/public/dashboard.html` by default. The wordmark on `/app/public/dashboard.html` is the sole exception and must link to `/index.html`. Keep these destinations in the page markup so they work even when shared scripts are unavailable; `/hamlet-background.js` also enforces this routing on pages that load it.
