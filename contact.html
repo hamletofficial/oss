@@ -48,21 +48,21 @@
 
     <style>
       .contact-shell { width:min(1120px,calc(100% - 2rem)); max-width:none; margin:2rem auto 3rem; padding:0; }
-    .contact-card { position:relative; display:block; overflow:hidden; padding:clamp(1.25rem,3vw,2.5rem); border:1px solid #4169b0; border-radius:22px; background:linear-gradient(125deg,rgba(65,105,225,.94) 0%,rgba(35,66,132,.96) 30%,rgba(17,24,40,.98) 76%,#111828 100%); color:#f8fafc; box-shadow:0 20px 48px rgba(2,6,23,.2),inset 0 1px 0 rgba(147,197,253,.1); }
-    .contact-card h1,.contact-card h2 { color:#fff; }
-    .contact-card .lead,.contact-card p { color:#cbd5e1; }
+    .contact-card { position:relative; display:block; overflow:hidden; padding:clamp(1.25rem,3vw,2.5rem); border:1px solid #dbe3ee; border-radius:22px; background:linear-gradient(145deg,#fff 0%,#f4f8fc 100%); color:#0f172a; box-shadow:0 14px 36px rgba(2,6,23,.09); }
+    .contact-card h1,.contact-card h2 { color:#092a4b; }
+    .contact-card .lead,.contact-card p { color:#475569; }
     .contact-card-copy { position:relative; z-index:1; min-width:0; max-width:760px; }
     .contact-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.2rem 0 1.6rem; }
-    .contact-action { display:inline-flex; align-items:center; justify-content:center; padding:.72rem 1rem; border:1px solid #64748b; border-radius:10px; color:#fff; text-decoration:none; font-weight:800; }
-    .contact-action-primary { background:#fff; color:#071d4a; border-color:#fff; }
+    .contact-action { display:inline-flex; align-items:center; justify-content:center; padding:.72rem 1rem; border:1px solid #cbd5e1; border-radius:10px; background:#fff; color:#092a4b; text-decoration:none; font-weight:800; }
+    .contact-action-primary { background:#092a4b; color:#fff; border-color:#092a4b; }
     .contact-sections { display:grid; gap:1rem; counter-reset: contact-section; }
-    .contact-detail { padding-top:1rem; border-top:1px solid #334765; counter-increment: contact-section; }
+    .contact-detail { padding-top:1rem; border-top:1px solid #dbe3ee; counter-increment: contact-section; }
     .contact-detail h2 { display:flex; align-items:center; gap:.65rem; font-size:1.08rem; margin:0 0 .4rem; }
-    .contact-detail h2::before { content:counter(contact-section, decimal-leading-zero); display:inline-flex; flex:0 0 2rem; width:2rem; height:2rem; align-items:center; justify-content:center; border:1px solid #647da8; border-radius:8px; background:rgba(7,29,74,.8); color:#bfdbfe; font-size:.78rem; font-weight:800; letter-spacing:.03em; }
+    .contact-detail h2::before { content:counter(contact-section, decimal-leading-zero); display:inline-flex; flex:0 0 2rem; width:2rem; height:2rem; align-items:center; justify-content:center; border:1px solid #bfdbfe; border-radius:8px; background:#eff6ff; color:#075985; font-size:.78rem; font-weight:800; letter-spacing:.03em; }
     .contact-detail p { margin:.35rem 0; text-align:left; }
-    .contact-detail a,.contact-followup a { color:#bfdbfe; font-weight:700; }
+    .contact-detail a,.contact-followup a { color:#075985; font-weight:700; }
     .contact-inline-links,.contact-legal-links { display:flex; flex-wrap:wrap; gap:.55rem 1rem; }
-    .contact-followup { margin:1.2rem 0 0; padding:1rem; border:1px solid rgba(129,164,245,.55); border-radius:12px; background:linear-gradient(135deg,rgba(65,105,225,.28) 0%,rgba(17,24,40,.92) 100%); }
+    .contact-followup { margin:1.2rem 0 0; padding:1rem; border:1px solid #dbe3ee; border-radius:12px; background:#f8fafc; }
     .contact-form-card { margin-top: 1.2rem; padding: clamp(1rem, 2.8vw, 2rem); border: 1px solid #dbe3ee; border-radius: 18px; background: #ffffff; box-shadow: 0 14px 32px rgba(2, 6, 23, 0.08); }
     .contact-form-card h2 { margin: 0 0 .55rem; color: #092a4b; }
     .contact-form-card p { margin: 0; color: #475569; }
@@ -171,7 +171,7 @@
           <h1 id="contact-title">Let’s talk property and possibilities.</h1>
           <p class="lead">From commercial property conversations to communications briefs and account support, we’ll help direct your enquiry to the right place.</p>
           <div class="contact-actions">
-            <a class="contact-action contact-action-primary" style="color:#111827 !important" href="mailto:support@mail.hamlet-ai.co.uk">Email support</a>
+            <a class="contact-action contact-action-primary" href="mailto:support@mail.hamlet-ai.co.uk">Email support</a>
             <a class="contact-action" href="/requests.html">Submit a communications brief</a>
           </div>
           <div class="contact-sections">
