@@ -26,4 +26,19 @@
     script.onload=init;script.async=true;document.head.appendChild(script);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  // Route every Hamlet wordmark to the public dashboard, except the dashboard's
+  // own wordmark, which returns visitors to the homepage.
+  function routeHamletWordmarks() {
+    const target = window.location.pathname.replace(/\\/+$/, '') === '/app/public/dashboard.html'
+      ? '/index.html'
+      : '/app/public/dashboard.html';
+    document.querySelectorAll('a.brand, a.sector-brand, a.search-brand, .brand-wordmark, a.legal-brand, a.pricing-brand, a.site-title').forEach(el => {
+      if (/hamlet/i.test(el.textContent || '') || el.querySelector('img[alt*="hamlet" i]')) {
+        el.setAttribute('href', target);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', routeHamletWordmarks, { once: true });
+  else routeHamletWordmarks();
+
 })();
