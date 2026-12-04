@@ -5,6 +5,7 @@
 HTML pages should load `/hamlet-background.js` to use the animated network background shown on `/members.html`.
 
 - Exclude the two landing pages: `/index.html` and `/app/hamlet/index.html`.
+- Exclude `/login.html`, which uses its own photographic background.
 - Exclude all pages in `/app/public/`.
 - `/members.html` retains its existing particles.js implementation; the shared script automatically skips that page.
 - Keep the content panels readable and interactive above the background effect.
