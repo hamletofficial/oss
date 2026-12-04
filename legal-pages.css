@@ -292,3 +292,37 @@ body.legal-page .legal-topbar .legal-signin{
     margin:0!important;
   }
 }
+
+/* Keep legal copy readable when the shared theme applies dark-mode overrides. */
+html.legal-root,
+html.legal-root body.legal-page {
+  background: #f4f7fb !important;
+  background-image: none !important;
+  color: #0f172a !important;
+}
+body.legal-page .legal-main,
+body.legal-page .legal-main section {
+  background: transparent !important;
+  color: #0f172a !important;
+}
+body.legal-page .legal-main h1,
+body.legal-page .legal-main h2,
+body.legal-page .legal-main strong {
+  color: #0f172a !important;
+}
+body.legal-page .legal-main p,
+body.legal-page .legal-main li {
+  color: #334155 !important;
+}
+body.legal-page .legal-main a {
+  color: #075985 !important;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+body.legal-page .legal-footer {
+  background: transparent !important;
+  color: #475569 !important;
+}
+body.legal-page .legal-footer a {
+  color: #475569 !important;
+}
