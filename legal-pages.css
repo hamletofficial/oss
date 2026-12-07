@@ -340,33 +340,6 @@ html.legal-root body.legal-page {
 body.legal-page {
   font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
-body.legal-page .legal-topbar {
-  background: #ffffff !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, .045);
-}
-body.legal-page .legal-topbar .legal-brand {
-  color: #071d4a !important;
-  letter-spacing: -.035em;
-}
-body.legal-page .legal-topbar .legal-brand .brand-dot {
-  color: #2563eb !important;
-}
-body.legal-page .legal-topbar .legal-actions {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body.legal-page .legal-topbar .legal-signin {
-  background: #071d4a !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 5px rgba(7, 29, 74, .16);
-  transition: background .18s ease, transform .18s ease;
-}
-body.legal-page .legal-topbar .legal-signin:hover {
-  background: #123b80 !important;
-  transform: translateY(-1px);
-}
 body.legal-page .legal-main {
   width: min(820px, calc(100% - 2rem));
   margin: 2.25rem auto 2.75rem;
@@ -466,10 +439,5 @@ body.legal-page .legal-footer p a:hover {
   body.legal-page .legal-main li {
     font-size: .94rem;
     line-height: 1.72;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  body.legal-page .legal-topbar .legal-signin {
-    transition: none;
   }
 }
