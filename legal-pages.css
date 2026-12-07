@@ -326,3 +326,150 @@ body.legal-page .legal-footer {
 body.legal-page .legal-footer a {
   color: #475569 !important;
 }
+
+
+/* Dedicated light presentation for the legal subdirectory. */
+html.legal-root,
+html.legal-root body.legal-page {
+  color-scheme: light !important;
+  min-height: 100%;
+  background: #f5f7fb !important;
+  background-image: none !important;
+  color: #172033 !important;
+}
+body.legal-page {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+body.legal-page .legal-topbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .045);
+}
+body.legal-page .legal-topbar .legal-brand {
+  color: #071d4a !important;
+  letter-spacing: -.035em;
+}
+body.legal-page .legal-topbar .legal-brand .brand-dot {
+  color: #2563eb !important;
+}
+body.legal-page .legal-topbar .legal-actions {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.legal-page .legal-topbar .legal-signin {
+  background: #071d4a !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 5px rgba(7, 29, 74, .16);
+  transition: background .18s ease, transform .18s ease;
+}
+body.legal-page .legal-topbar .legal-signin:hover {
+  background: #123b80 !important;
+  transform: translateY(-1px);
+}
+body.legal-page .legal-main {
+  width: min(820px, calc(100% - 2rem));
+  margin: 2.25rem auto 2.75rem;
+  padding: clamp(1.5rem, 4.5vw, 3.25rem);
+  background: #ffffff !important;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  box-shadow: 0 16px 45px rgba(15, 23, 42, .055);
+}
+body.legal-page .legal-main h1 {
+  color: #071d4a !important;
+  font-size: clamp(1.8rem, 4.4vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  margin-bottom: .85rem;
+}
+body.legal-page .legal-main .lead {
+  color: #64748b !important;
+  font-size: .92rem;
+  line-height: 1.5;
+  margin: .15rem 0;
+}
+body.legal-page .legal-main section {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid #edf1f6;
+  background: transparent !important;
+}
+body.legal-page .legal-main section:first-of-type {
+  margin-top: 1.6rem;
+}
+body.legal-page .legal-main h2 {
+  color: #102a56 !important;
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  margin: 0 0 .65rem;
+}
+body.legal-page .legal-main p,
+body.legal-page .legal-main li {
+  color: #40516a !important;
+  font-size: .975rem;
+  line-height: 1.78;
+}
+body.legal-page .legal-main ul {
+  padding-left: 1.35rem;
+}
+body.legal-page .legal-main li {
+  padding-left: .2rem;
+  margin: .35rem 0;
+}
+body.legal-page .legal-main strong {
+  color: #1e293b !important;
+}
+body.legal-page .legal-main a {
+  color: #1455a4 !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+body.legal-page .legal-main a:hover {
+  color: #0b3470 !important;
+}
+body.legal-page .policy-note {
+  background: #f1f6ff !important;
+  color: #233b5b !important;
+  border: 1px solid #d8e5f7 !important;
+  border-left: 4px solid #2563eb !important;
+  border-radius: 12px !important;
+  padding: 1.15rem 1.25rem !important;
+  box-shadow: none !important;
+}
+body.legal-page .policy-note p,
+body.legal-page .policy-note strong {
+  color: #233b5b !important;
+}
+body.legal-page .legal-footer {
+  padding: 1.5rem 1rem 2rem;
+  color: #64748b !important;
+}
+body.legal-page .legal-footer-links a,
+body.legal-page .legal-footer p,
+body.legal-page .legal-footer p a {
+  color: #64748b !important;
+}
+body.legal-page .legal-footer-links a:hover,
+body.legal-page .legal-footer p a:hover {
+  color: #071d4a !important;
+}
+@media (max-width: 600px) {
+  body.legal-page .legal-main {
+    width: calc(100% - 1rem);
+    margin: 1rem auto 1.5rem;
+    padding: 1.25rem 1rem;
+    border-radius: 14px;
+  }
+  body.legal-page .legal-main p,
+  body.legal-page .legal-main li {
+    font-size: .94rem;
+    line-height: 1.72;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.legal-page .legal-topbar .legal-signin {
+    transition: none;
+  }
+}
