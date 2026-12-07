@@ -178,6 +178,37 @@ organisationDocuments/{organisationId}/{resourceType}/{resourceId}/{documentId}/
 
 Verification uses company registration details and a Companies House lookup as evidence for review. A registry match is not automatic verification. Supporting evidence and internal review details are private and must not be exposed through the public directory projection.
 
+## Hamlet Support Centre
+
+Hamlet's public help and product-documentation service is maintained separately from the main application repository. It provides a user-facing reference for navigating the IWMS, understanding supported workflows and resolving common account or workspace issues.
+
+- **Live Support Centre:** https://support.hamlet-ai.co.uk/
+- **Source repository:** https://github.com/hamletofficial/stack
+- **Product tour:** https://support.hamlet-ai.co.uk/docs/product-tour.html
+- **Help guides:** https://support.hamlet-ai.co.uk/support/
+- **Bookings:** https://reserve.timify.com/60996e0106234611834f3f23
+- **Downloads and installation:** https://www.hamlet-ai.co.uk/download.html
+
+### Support Centre content
+
+The Support Centre includes searchable help topics, FAQs, troubleshooting guidance and dated product updates. Its documentation covers commercial and residential property workflows, portfolios, the deal pipeline, organisation workspaces, member profiles and community tools, Broker Rankings, AI-assisted features and account support. The product tour gives users a guided overview of the connected property and transaction journey.
+
+The Support Centre source repository is organised around these principal files and paths:
+
+| Path | Purpose |
+|---|---|
+| `index.html` | Primary Support Centre homepage, searchable help topics, FAQs and product updates |
+| `support/index.html` | Alternate support landing page and help-guide navigation |
+| `docs/product-tour.html` | Guided product tour covering the main workspace areas and workflows |
+| `package.json` | Support-site package metadata and local start script |
+| `CNAME` | Custom-domain configuration for `support.hamlet-ai.co.uk` |
+
+### Documentation and release discipline
+
+The Support Centre is a separate documentation and publishing surface: changes to the main `oss` repository do not, by themselves, update the Support Centre, and changes to the Support Centre do not deploy the main application. When a product feature or workflow changes, review the relevant help guides, FAQs, troubleshooting content, product tour, navigation links and dated **What's new** entries in the Support Centre repository. Clearly distinguish generally available features from account-dependent functionality, staged rollouts and planned work.
+
+Keep web-app information separate from Windows desktop release information. The desktop installer version must be taken from the official downloads page, not inferred from a web-app update or the Support Centre package version. After publishing documentation changes, check the relevant hosting or GitHub Actions status and test the live Support Centre and product-tour URLs. Avoid including private member information, credentials, verification codes, payment details or other secrets in public examples or support requests.
+
 ## Technology and services
 
 The repository includes a primarily static HTML/CSS/JavaScript web application and configuration/code for:
