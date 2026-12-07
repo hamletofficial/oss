@@ -13,7 +13,8 @@ This repository contains the public website and much of the client-side Hamlet a
 
 | Area | Main paths | Purpose |
 |---|---|---|
-| Public website | Root-level `*.html`, `index.css`, `index.js` | Homepage, company information, policies and contact |
+| Public website | Root-level `*.html`, `index.css`, `index.js` | Homepage, company information, contact and public entry points |
+| Legal and policy pages | `legals/` | Terms, privacy, cookies and IBR fee information |
 | Member community | `members.html`, `directory.html`, `profile.html`, `editprofile.html`, `posts.html`, `messages.html`, `settings.html` | Profiles, directory, social updates, messaging and account settings |
 | Property and portfolios | `app/public/`, `portfolio.html` | Property listings and portfolio experiences |
 | Deal workspace | `app/hamlet/`, `hamlet-workspace.css`, `hamlet-workspace.js` | Deal pipeline and workspace interface |
@@ -216,14 +217,16 @@ Before deployment, confirm the target environment, inspect the diff and run rele
 
 ## Theme and page conventions
 
-Hamlet uses dark mode by default. New or materially revised pages should use the shared styles and initializer where appropriate:
+The main Hamlet application uses dark mode by default. Legal and policy documents in `legals/` are an intentional light-theme exception to improve long-form document readability. Their light content styling must remain scoped to the legal pages and must not alter the shared site header, wordmark, navigation or global theme.
+
+For pages using the shared dark theme, new or materially revised pages should use the shared styles and initializer where appropriate:
 
 ```html
 <link rel="stylesheet" href="/theme.css">
 <script src="/theme.js"></script>
 ```
 
-Check the page's existing script-loading pattern before changing scripts. Preserve accessible focus states, readable contrast, mobile layouts and reduced-motion behaviour. Some pages also need page-specific styles or compatibility scripts.
+Check the page's existing script-loading pattern before changing scripts. Preserve accessible focus states, readable contrast, mobile layouts and reduced-motion behaviour. Use page-specific styles for deliberate theme exceptions; avoid broad selectors that unintentionally affect shared components.
 
 ## Security and maintenance
 
