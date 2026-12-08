@@ -421,6 +421,24 @@
       border-radius: 0 !important;
     }
 
+    /* Frame the dark login panel with a distinct white outer gutter and border. */
+    body.login-page .card {
+      width: 312px;
+      max-width: min(312px, calc(100vw - 32px));
+      padding: 16px !important;
+      border: 2px solid #fff !important;
+      border-radius: 12px !important;
+      background: #111827 !important;
+      box-shadow: 0 12px 32px rgba(0,0,0,.3) !important;
+    }
+    @media (width <= 380px) {
+      body.login-page .card {
+        width: min(312px, calc(100vw - 24px));
+        max-width: min(312px, calc(100vw - 24px));
+        padding: 12px !important;
+      }
+    }
+
     .meta-links{display:flex;flex-direction:row;gap:12px;justify-content:center;align-items:center}
     .trust-points{margin:14px auto 2px;padding:0;list-style:none;display:grid;gap:7px;text-align:center;justify-items:center}
     .trust-points li{font-size:0.86rem;color:#0f3d63;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;width:100%}
