@@ -246,18 +246,66 @@ Do not assume one Git push deploys every part of Hamlet.
 
 Before deployment, confirm the target environment, inspect the diff and run relevant checks. After deployment, test the affected user journey and review dependent service logs or status.
 
-## Theme and page conventions
+## Stylesheets, CSS architecture and page conventions
 
-The main Hamlet application uses dark mode by default. Legal and policy documents in `legals/` are an intentional light-theme exception to improve long-form document readability. Their light content styling must remain scoped to the legal pages and must not alter the shared site header, wordmark, navigation or global theme.
+Hamlet uses a layered CSS architecture. Shared stylesheets provide consistent branding, appearance, navigation and responsive behaviour, while page-level stylesheets remain responsible for specialised layouts and page-specific presentation. Not every page imports every stylesheet; inspect the HTML page's `<head>` before assuming a stylesheet is active.
 
-For pages using the shared dark theme, new or materially revised pages should use the shared styles and initializer where appropriate:
+### Shared appearance and brand layer
 
-```html
-<link rel="stylesheet" href="/theme.css">
-<script src="/theme.js"></script>
-```
+| File | Responsibility |
+|---|---|
+| `theme.css` | Shared Hamlet presentation layer. Defines the canonical shared header and navigation treatment, global dark-appearance colour tokens, common surface and text treatments, links and other cross-site presentation rules. |
+| `theme.js` | Applies and maintains the `data-appearance="dark"` document attribute, exposes the backwards-compatible `IBRAppearance` API, and applies shared wordmark routing and brand-dot consistency. |
+| `hamlet-workspace.css` | Shared workspace components, including primary workspace navigation, universal search and its overlay, related links, authentication and signed-out cards, and supporting interface elements. |
+| `hamlet-erp-pages.css` | Additive ergonomic refinements for selected ERP-style pages. Harmonises typography and control sizing without imposing a new page palette, card system, table treatment or navigation design. |
 
-Check the page's existing script-loading pattern before changing scripts. Preserve accessible focus states, readable contrast, mobile layouts and reduced-motion behaviour. Use page-specific styles for deliberate theme exceptions; avoid broad selectors that unintentionally affect shared components.
+The shared dark palette in `theme.css` uses CSS custom properties on `html[data-appearance="dark"]`, including:
+
+- `--ibr-bg`: `#0b1120` — page background.
+- `--ibr-surface`: `#111827` — standard surface and card background.
+- `--ibr-surface-raised`: `#1f2937` — raised surface.
+- `--ibr-text`: `#f3f4f6` — primary text.
+- `--ibr-muted`: `#cbd5e1` — secondary text.
+- `--ibr-border`: `#475569` — borders.
+- `--ibr-link`: `#93c5fd` — link colour.
+- `--ibr-header`: `#071d4a` — brand header colour token.
+
+These are shared design tokens, not a guarantee that every page or component uses every token. Some specialised pages retain their own CSS variables, component rules or local overrides.
+
+### Responsive and page-specific stylesheets
+
+| File | Responsibility |
+|---|---|
+| `mobile-compat.css` | Shared mobile and tablet compatibility: safe-area insets, viewport sizing, fluid containers, media scaling, form-control inheritance, touch-target sizing and breakpoint-specific layout adjustments. |
+| `mobile-compat.js` | Calculates the application viewport-height custom property and refreshes it on resize, orientation changes and page restoration. |
+| `index.css` | Styling for pages that use the original site/resource-page design system, including its light surfaces, navigation, buttons and layout helpers. |
+| `homepage.css` | Homepage-specific dark presentation, background, header, hero, cards, navigation and responsive layouts. |
+| `legal-pages.css` | Isolated legal-document presentation, including the light document canvas, typography, content width and legal-page components. |
+| `page-transition.css` | Authentication/page-transition overlay, transition card and spinner presentation. |
+
+Other pages may have dedicated stylesheets or substantial inline `<style>` blocks. Examples include specialised workspace, campaign, support, property and account interfaces. The HTML import order matters: later stylesheets and inline rules can override earlier declarations. Query-string version suffixes on stylesheet links are used for cache-busting and should be preserved or deliberately updated when changing assets.
+
+### Appearance conventions
+
+Hamlet's main application currently uses a dark-only appearance enforced by `theme.js`. The script sets `data-appearance="dark"` on the root HTML element before the page is displayed and observes changes to keep that appearance in place. Its `IBRAppearance` compatibility API reports `dark`; it does not currently implement a user-selectable light/dark preference.
+
+The principal dark surfaces are `#0b1120` for the page background and `#111827` for cards and dark surfaces. The brand header token is `#071d4a`, with light text and blue accents. Maintain adequate contrast for text, controls, links, borders, focus indicators and interactive states.
+
+Legal and policy pages are an intentional presentation exception: `legal-pages.css` provides a light document canvas and dark document text. Do not apply the global dark-surface treatment indiscriminately to these pages. Likewise, retain the existing page-specific appearance where a page has an explicitly separate design system.
+
+### CSS implementation and maintenance
+
+When creating or updating a page:
+
+1. Inspect its existing stylesheet imports and inline styles before adding rules. Reuse the shared theme and workspace components where appropriate rather than duplicating global definitions.
+2. Keep page-specific layout, component behaviour and intentional colour schemes in the relevant page stylesheet. Avoid broad selectors or global overrides that unintentionally alter unrelated pages.
+3. Preserve stylesheet import order and existing cache-busting query strings unless the asset version is being deliberately changed.
+4. Use responsive breakpoints, fluid sizing and safe-area support where appropriate. Check narrow mobile widths as well as desktop layouts.
+5. Provide visible `:focus-visible` states, readable colour contrast, usable form controls and touch-friendly interactive targets. Respect `prefers-reduced-motion` for non-essential animation.
+6. Keep CSS changes separate from functional JavaScript changes unless the task requires both. `theme.js` and `mobile-compat.js` provide behaviour as well as presentation support.
+7. Test the affected page in its actual route and appearance context. A stylesheet being present in the repository does not mean that every HTML page imports it.
+
+The shared stylesheet architecture is intended to improve consistency without forcing every page into an identical layout or colour scheme. Preserve deliberate page-level differences, particularly between the main dark application and light legal documents.
 
 ## Security and maintenance
 
